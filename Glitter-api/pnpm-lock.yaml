@@ -21,14 +21,14 @@ importers:
         specifier: ^4.17.2
         version: 4.17.2
       mongoose:
-        specifier: ^6.13.12
-        version: 6.13.12(supports-color@7.2.0)
+        specifier: ^6.13.13
+        version: 6.13.13(supports-color@7.2.0)
       mongoose-aggregate-paginate-v2:
         specifier: ^1.0.6
         version: 1.1.4
       mongoose-paginate-v2:
         specifier: ^1.7.1
-        version: 1.9.4(mongoose@6.13.12(supports-color@7.2.0))
+        version: 1.9.4(mongoose@6.13.13(supports-color@7.2.0))
       mongoose-text-search:
         specifier: ^0.0.2
         version: 0.0.2
@@ -1188,8 +1188,8 @@ packages:
     resolution: {integrity: sha512-aB5l4IU45SZIn99S/X3qpsePXacWYreG/P20sIQXgSvg3wkn4jgo08A1iFv2sjRLKWDctJE/Kx72Lp8q90AGLQ==}
     deprecated: Unsupported
 
-  mongoose@6.13.12:
-    resolution: {integrity: sha512-VljZzIHa///LQAwM15y8V3lgpi2+/+AcLmjb98Dsyxe3sCF0yxb3i+10+rxS5Z0QzVM2/p7ibNITfjnQP47Azw==}
+  mongoose@6.13.13:
+    resolution: {integrity: sha512-cOejrboAXJiYEOloY8YEfNElNbpeAPNMgCsnTdxSOQJzC1k0lqTCv7PAJJzjvxNWkctSMzhYHFbzdz1JXnHnUQ==}
     engines: {node: '>=12.0.0'}
 
   mpath@0.8.4:
@@ -3432,20 +3432,20 @@ snapshots:
 
   mongoose-aggregate-paginate-v2@1.1.4: {}
 
-  mongoose-lean-virtuals@1.1.1(mongoose@6.13.12(supports-color@7.2.0)):
+  mongoose-lean-virtuals@1.1.1(mongoose@6.13.13(supports-color@7.2.0)):
     dependencies:
-      mongoose: 6.13.12(supports-color@7.2.0)
+      mongoose: 6.13.13(supports-color@7.2.0)
       mpath: 0.8.4
 
-  mongoose-paginate-v2@1.9.4(mongoose@6.13.12(supports-color@7.2.0)):
+  mongoose-paginate-v2@1.9.4(mongoose@6.13.13(supports-color@7.2.0)):
     dependencies:
-      mongoose-lean-virtuals: 1.1.1(mongoose@6.13.12(supports-color@7.2.0))
+      mongoose-lean-virtuals: 1.1.1(mongoose@6.13.13(supports-color@7.2.0))
     transitivePeerDependencies:
       - mongoose
 
   mongoose-text-search@0.0.2: {}
 
-  mongoose@6.13.12(supports-color@7.2.0):
+  mongoose@6.13.13(supports-color@7.2.0):
     dependencies:
       bson: 4.7.2
       kareem: 2.5.1
