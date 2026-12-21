@@ -62,20 +62,21 @@ glitRouter.get("/", (req, res) => {
 });
 
 // Private zone -- Default-> only Glits of followed people
-glitRouter.get("/private", authMiddleware, (req, res) => {
-  User.findOne(
-    {
+glitRouter.get("/private", authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findOne({
       _id: req.jwtInfo.user_id,
-    },
-    function (err, user) {
-      if (err || !user) {
-        res.sendStatus(404);
-        return;
-      }
+    });
 
-      feed(req, res, user.following);
+    if (!user) {
+      res.sendStatus(404);
+      return;
     }
-  );
+
+    await feed(req, res, user.following);
+  } catch (err) {
+    res.sendStatus(404);
+  }
 });
 
 // Give kudos to a Glit
@@ -106,7 +107,7 @@ glitRouter.delete("/:glitId/kudos", authMiddleware, (req, res) => {
 
 // Used by Public and Private 'get Glits' both
 // Returns --> Glits sorted + total number of Glits in database + total number of followed Tweets [PAGINATOR]
-const feed = (req, res, followedAuthors) => {
+const feed = async (req, res, followedAuthors) => {
   const page = req.query.page || 1;
   const limit = req.query.limit || 10;
   const order = req.query.order || "desc";
@@ -140,16 +141,8 @@ const feed = (req, res, followedAuthors) => {
   };
   options.sort = { publishDate: order };
 
-  Glit.countDocuments(query, (err, count) => {
-    if (err) {
-      console.error("❌ Error al contar documentos:", err);
-      res
-        .status(500)
-        .json({ error: "Error al contar glits", details: err.message });
-      return;
-    }
-
-    const totalGlits = count;
+  try {
+    const totalGlits = await Glit.countDocuments(query);
     console.log(`📝 Total glits encontrados: ${totalGlits}`);
 
     // Separate query to retrieve the total number of the glits created by followed authors
@@ -159,72 +152,43 @@ const feed = (req, res, followedAuthors) => {
         }
       : {};
 
-    Glit.countDocuments(
-      followedAuthorsQuery,
-      (err, followedAuthorsTotalGlits) => {
-        if (err) {
-          console.error("❌ Error al contar glits de seguidos:", err);
-          res.status(500).json({
-            error: "Error al contar glits de seguidos",
-            details: err.message,
-          });
-          return;
-        }
-
-        const aggregate = Glit.aggregate([
-          {
-            $match: query,
-          },
-          {
-            $project: {
-              text: 1,
-              imagePath: 1,
-              publishDate: 1,
-              author: 1,
-              kudos: { $size: "$kudos" },
-            },
-          },
-        ]);
-
-        Glit.aggregatePaginate(aggregate, options, (err, result) => {
-          if (err) {
-            console.error("❌ Error en aggregatePaginate:", err);
-            res
-              .status(500)
-              .json({ error: "Error al paginar glits", details: err.message });
-            return;
-          }
-
-          Glit.populate(
-            result.docs,
-            {
-              path: "author",
-              select: "_id username",
-            },
-            (err, populateResult) => {
-              if (err) {
-                console.error("❌ Error al popular author:", err);
-                res.status(500).json({
-                  error: "Error al popular autores",
-                  details: err.message,
-                });
-                return;
-              }
-
-              result.docs = populateResult;
-              console.log("✅ Feed generado exitosamente");
-
-              res.json({
-                totalGlits,
-                followedAuthorsTotalGlits,
-                ...result,
-              });
-            }
-          );
-        });
-      }
+    const followedAuthorsTotalGlits = await Glit.countDocuments(
+      followedAuthorsQuery
     );
-  });
+
+    const aggregate = Glit.aggregate([
+      {
+        $match: query,
+      },
+      {
+        $project: {
+          text: 1,
+          imagePath: 1,
+          publishDate: 1,
+          author: 1,
+          kudos: { $size: "$kudos" },
+        },
+      },
+    ]);
+
+    const result = await Glit.aggregatePaginate(aggregate, options);
+    const populateResult = await Glit.populate(result.docs, {
+      path: "author",
+      select: "_id username",
+    });
+
+    result.docs = populateResult;
+    console.log("✅ Feed generado exitosamente");
+
+    res.json({
+      totalGlits,
+      followedAuthorsTotalGlits,
+      ...result,
+    });
+  } catch (err) {
+    console.error("❌ Error al generar el feed:", err);
+    res.status(500).json({ error: "Error al generar el feed", details: err.message });
+  }
 };
 
 module.exports = glitRouter;

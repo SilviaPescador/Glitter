@@ -30,7 +30,7 @@ async function main() {
 
   // Desconnect the DB
 
-  connection.close();
+  await connection.close();
 }
 
 main().catch((err) => console.log("Error", err));

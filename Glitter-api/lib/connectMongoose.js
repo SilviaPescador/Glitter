@@ -13,8 +13,6 @@ mongoose.connection.once("open", () => {
   console.log("Connected to MongoDB on", mongoose.connection.name);
 });
 
-mongoose.connect("mongodb://127.0.0.1:27017/glitter", {
-  useNewUrlParser: true,
-});
+mongoose.connect("mongodb://127.0.0.1:27017/glitter");
 
 module.exports = mongoose.connection;
