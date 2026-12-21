@@ -23,8 +23,8 @@
     "cors": "^2.8.5",
     "express": "^4.22.1",
     "jsonwebtoken": "^9.0.0",
-    "mongodb": "^4.17.2",
-    "mongoose": "^6.13.13",
+    "mongodb": "~7.9.1",
+    "mongoose": "^9.13.6",
     "mongoose-aggregate-paginate-v2": "^1.0.6",
     "mongoose-paginate-v2": "^1.7.1",
     "mongoose-text-search": "^0.0.2",
@@ -39,14 +39,20 @@
   },
   "pnpm": {
     "overrides": {
-      "qs": "6.16.0",
+      "qs": "6.17.2",
       "form-data": "4.0.6",
       "js-yaml": "4.3.2",
       "axios": "1.20.0",
       "body-parser": "1.20.9",
-      "brace-expansion@1": "1.1.18",
-      "ip-address@10": "10.7.0",
-      "mongoose": "6.13.13"
+      "brace-expansion@1": "1.1.22",
+      "ip-address@10": "10.7.7",
+      "semver@6": "6.3.2",
+      "mongoose": "9.13.6",
+      "mongodb": "7.9.1",
+      "cross-spawn@7": "7.1.2",
+      "semver@7": "7.8.6",
+      "fast-xml-parser@5": "5.12.1",
+      "file-entry-cache@6": "9.1.0"
     }
   }
 }

@@ -10,9 +10,7 @@
 const mongoose = require("mongoose");
 
 // Conectar a MongoDB
-mongoose.connect("mongodb://127.0.0.1:27017/glitter", {
-  useNewUrlParser: true,
-});
+mongoose.connect("mongodb://127.0.0.1:27017/glitter");
 
 mongoose.connection.on("error", (err) => {
   console.error("❌ Error al conectar a MongoDB:", err);
